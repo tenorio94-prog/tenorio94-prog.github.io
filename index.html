@@ -4,28 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seminário: Uma delícia de gestão de pessoas!</title>
+    <meta name="description" content="Seminário acadêmico sobre gestão de pessoas na gastronomia — CNV, conflitologia, recrutamento e QVT na cozinha profissional.">
     <!-- Premium Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <!-- GSAP for Premium Motion -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <!-- GSAP + ScrollTrigger for Premium Motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS
+           ═══════════════════════════════════════════ */
         :root {
-            --primary: #e03131; /* Vermilion Red */
+            --primary: #e03131;
+            --primary-soft: rgba(224, 49, 49, 0.12);
             --primary-dark: #b91c1c;
-            --accent-gold: #c99855; /* Gold accents */
-            --bg-color: #08080a; /* Onyx Black */
-            --text-main: #f9f9fb; /* Chalk White */
-            --text-muted: #a1a1aa; /* Sage Silver */
-            --glass-bg: rgba(16, 16, 20, 0.75);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --inner-bg: #0f0f12;
-            --blue-accent: #3b82f6;
-            --green-accent: #10b981;
+            --accent-gold: #d4a259;
+            --accent-gold-soft: rgba(212, 162, 89, 0.10);
+            --bg-color: #06060a;
+            --bg-elevated: #0c0c12;
+            --text-main: #f4f4f8;
+            --text-muted: #8a8a99;
+            --text-dim: #555566;
+            --glass-bg: rgba(12, 12, 18, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-border-hover: rgba(255, 255, 255, 0.12);
+            --inner-bg: #0a0a10;
+            --blue-accent: #4f8ff7;
+            --blue-soft: rgba(79, 143, 247, 0.10);
+            --green-accent: #22c55e;
+            --green-soft: rgba(34, 197, 94, 0.10);
+            --purple-accent: #a78bfa;
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --shadow-deep: 0 32px 64px -16px rgba(0, 0, 0, 0.8);
+            --shadow-glow-red: 0 0 40px rgba(224, 49, 49, 0.08);
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        * {
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════ */
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -34,33 +57,75 @@
         html {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         body, html {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
         }
 
+        /* ═══════════════════════════════════════════
+           TYPOGRAPHY
+           ═══════════════════════════════════════════ */
         h1, h2, h3, h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-weight: 700;
+            letter-spacing: -0.03em;
             text-wrap: balance;
+            line-height: 1.05;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 5.5vw, 5rem);
+            color: var(--text-main);
+        }
+
+        h1 span, h2 span {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent-gold), #f0d08a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 3.8vw, 3.2rem);
+            line-height: 1.08;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
         }
 
         .mono {
-            font-family: 'Geist Mono', monospace;
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
+            font-family: 'Geist Mono', 'SF Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--primary);
+            font-weight: 400;
         }
 
-        /* Slider */
+        p, li {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            text-wrap: pretty;
+        }
+
+        ul { list-style: none; }
+
+        strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ═══════════════════════════════════════════
+           SLIDER ARCHITECTURE
+           ═══════════════════════════════════════════ */
         .slider {
             width: 100vw;
             height: 100vh;
@@ -69,18 +134,12 @@
 
         .slide {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             z-index: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            visibility: hidden; /* Managed by GSAP autoAlpha */
+            visibility: hidden;
             opacity: 0;
         }
 
@@ -90,88 +149,88 @@
             opacity: 1;
         }
 
-        .overlay {
+        /* Ken Burns Background Layer */
+        .slide-bg {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(8, 8, 10, 0.4), rgba(8, 8, 10, 0.85));
-            z-index: 11;
+            inset: -20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform;
         }
 
-        /* Layout Framework */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 6, 10, 0.3) 0%,
+                rgba(6, 6, 10, 0.55) 40%,
+                rgba(6, 6, 10, 0.88) 100%
+            );
+            z-index: 2;
+        }
+
+        /* Noise texture overlay for depth */
+        .overlay::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════
+           LAYOUT FRAMEWORK
+           ═══════════════════════════════════════════ */
         .container {
             position: relative;
             z-index: 12;
-            width: 90%;
-            max-width: 1200px;
+            width: 92%;
+            max-width: 1180px;
             margin: 0 auto;
-            flex-shrink: 0;
-            display: block;
         }
 
-        /* Double Bezel Architecture */
+        /* Double Bezel Glass Card */
         .double-bezel {
             border: 1px solid var(--glass-border);
             background: var(--glass-bg);
-            border-radius: 28px;
-            padding: 6px;
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            width: 100%;
+            border-radius: var(--radius-xl);
+            padding: 5px;
+            box-shadow: var(--shadow-deep), var(--shadow-glow-red);
+            backdrop-filter: blur(24px) saturate(1.2);
+            -webkit-backdrop-filter: blur(24px) saturate(1.2);
         }
 
         .double-bezel-inner {
             background: var(--inner-bg);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 22px;
-            padding: 3rem;
-            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            padding: 2.8rem;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Common Elements */
-        h2 {
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
+        /* Subtle inner glow on the card */
+        .double-bezel-inner::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 162, 89, 0.2), transparent);
+            pointer-events: none;
         }
 
-        h2 span {
-            font-style: italic;
-            color: var(--accent-gold);
-        }
-
-        .slide-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            font-weight: 300;
-        }
-
-        p, li {
-            font-size: 1.05rem;
-            line-height: 1.6;
-            color: var(--text-muted);
-            text-wrap: pretty;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        strong {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        /* Layout Archetype: Split Screen */
+        /* ═══════════════════════════════════════════
+           SPLIT LAYOUT
+           ═══════════════════════════════════════════ */
         .split-layout {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 4rem;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3.5rem;
             align-items: center;
         }
 
@@ -181,121 +240,212 @@
             justify-content: center;
         }
 
-        .split-visual {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .slide-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.01em;
         }
 
-        /* Grid Layouts */
+        /* ═══════════════════════════════════════════
+           GRID LAYOUTS
+           ═══════════════════════════════════════════ */
         .two-col-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
+            gap: 1.4rem;
             width: 100%;
             margin-top: 1rem;
         }
 
-        .four-card-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            width: 100%;
-            margin-top: 1rem;
-        }
-
+        /* ═══════════════════════════════════════════
+           BENTO CARDS
+           ═══════════════════════════════════════════ */
         .bento-card {
             border: 1px solid var(--glass-border);
-            background: var(--glass-bg);
-            border-radius: 24px;
-            padding: 6px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            width: 100%;
-            transition-property: transform, box-shadow;
-            transition-duration: 250ms;
-            transition-timing-function: ease-out;
+            background: rgba(12, 12, 18, 0.5);
+            border-radius: var(--radius-lg);
+            padding: 5px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 280ms var(--ease-out-expo),
+                        border-color 280ms ease,
+                        box-shadow 280ms ease;
         }
 
         .bento-card:hover {
-            transform: scale(1.02) translateY(-4px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transform: translateY(-4px) scale(1.008);
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
 
         .bento-card-inner {
             background: var(--inner-bg);
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            border-radius: 18px;
-            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.015);
+            border-radius: calc(var(--radius-lg) - 4px);
+            padding: 1.8rem;
             height: 100%;
         }
 
         .bento-card h4 {
-            font-size: 1.8rem;
-            margin-bottom: 0.75rem;
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
             color: var(--accent-gold);
         }
 
         .bento-card p {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
-        /* Visual assets styling */
+        /* ═══════════════════════════════════════════
+           IMAGE CARDS
+           ═══════════════════════════════════════════ */
         .image-card {
             width: 100%;
             height: 320px;
-            border-radius: 18px;
+            border-radius: calc(var(--radius-lg) - 4px);
             background-size: cover;
             background-position: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            outline: 1px solid rgba(255, 255, 255, 0.1);
-            outline-offset: -1px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Highlight Boxes */
+        .image-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(6, 6, 10, 0.5));
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════
+           HIGHLIGHT BOX
+           ═══════════════════════════════════════════ */
         .vermilion-highlight {
             border-left: 3px solid var(--primary);
-            background: rgba(224, 49, 49, 0.05);
-            padding: 1.2rem;
-            border-radius: 0 12px 12px 0;
+            background: var(--primary-soft);
+            padding: 1.1rem 1.3rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
             margin-top: 1.5rem;
         }
 
-        /* CNV Pipeline */
+        .vermilion-highlight p,
+        .vermilion-highlight {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════
+           COVER SLIDE
+           ═══════════════════════════════════════════ */
+        .cover-container {
+            text-align: center;
+        }
+
+        .cover-container h1 {
+            margin-top: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .cover-tagline {
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-bottom: 2.2rem;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 1.8rem auto 1rem;
+        }
+
+        .logo-pill {
+            background: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo-pill img {
+            height: 36px;
+            display: block;
+        }
+
+        /* Academic metadata grid */
+        .academic-meta {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1.5rem;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .academic-meta p {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-top: 0.2rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Ambient particles canvas for cover */
+        #particles-canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════
+           CNV PIPELINE (Slide 2)
+           ═══════════════════════════════════════════ */
         .cnv-pipeline {
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.7rem;
             position: relative;
-            padding-left: 1.8rem;
-            width: 100%;
+            padding-left: 2rem;
         }
+
         .cnv-pipeline::before {
             content: "";
             position: absolute;
             left: 7px;
-            top: 10px;
-            bottom: 10px;
+            top: 12px;
+            bottom: 12px;
             width: 2px;
             background: linear-gradient(to bottom, var(--primary), var(--accent-gold));
+            border-radius: 2px;
         }
+
         .cnv-step {
             position: relative;
-            padding: 0.6rem 1rem;
-            background: rgba(255,255,255,0.01);
+            padding: 0.65rem 1.1rem;
+            background: rgba(255,255,255,0.012);
             border: 1px solid rgba(255,255,255,0.04);
-            border-radius: 12px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            border-radius: var(--radius-sm);
+            transition: transform 220ms var(--ease-out-expo),
+                        border-color 220ms ease,
+                        background 220ms ease;
         }
+
         .cnv-step:hover {
-            transform: translateX(4px);
-            border-color: var(--accent-gold);
+            transform: translateX(6px);
+            border-color: rgba(212, 162, 89, 0.3);
+            background: rgba(212, 162, 89, 0.03);
         }
+
         .cnv-step::before {
             content: "";
             position: absolute;
-            left: -27px;
+            left: -29px;
             top: 50%;
             transform: translateY(-50%);
             width: 14px;
@@ -303,490 +453,602 @@
             border-radius: 50%;
             background: var(--inner-bg);
             border: 3px solid var(--primary);
-            box-shadow: 0 0 6px var(--primary);
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 0 8px rgba(224, 49, 49, 0.3);
+            transition: all 220ms ease;
         }
+
         .cnv-step:hover::before {
             background: var(--accent-gold);
             border-color: var(--accent-gold);
-            box-shadow: 0 0 8px var(--accent-gold);
+            box-shadow: 0 0 12px rgba(212, 162, 89, 0.4);
+            transform: translateY(-50%) scale(1.2);
         }
+
         .cnv-title {
             font-family: 'Geist Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--accent-gold);
             text-transform: uppercase;
             font-weight: 600;
+            letter-spacing: 0.06em;
         }
+
         .cnv-desc {
             font-size: 0.88rem;
             color: var(--text-main);
-            font-weight: 500;
+            font-weight: 400;
+            margin-top: 0.1rem;
         }
 
-        /* Conflict Zone Visuals */
+        /* CNV example phrase card */
+        .phrase-card {
+            background: rgba(224, 49, 49, 0.04);
+            border: 1px solid rgba(224, 49, 49, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+        }
+
+        .phrase-card-label {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.4rem;
+        }
+
+        .phrase-card blockquote {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            border-left: 2px solid var(--primary);
+            padding-left: 0.9rem;
+            line-height: 1.55;
+        }
+
+        /* ═══════════════════════════════════════════
+           CONFLICT ZONE (Slide 3)
+           ═══════════════════════════════════════════ */
         .conflict-zone {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            width: 100%;
-            position: relative;
+            gap: 1rem;
         }
+
         .conflict-pillars {
             display: flex;
-            justify-content: space-between;
-            align-items: stretch;
-            gap: 1.5rem;
-            width: 100%;
+            gap: 1rem;
         }
+
         .conflict-pillar {
             flex: 1;
-            background: rgba(255,255,255,0.01);
+            background: rgba(255,255,255,0.012);
             border: 1px solid rgba(255,255,255,0.04);
-            border-radius: 16px;
+            border-radius: var(--radius-md);
             padding: 1.2rem;
-            position: relative;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 300ms var(--ease-out-expo),
+                        border-color 300ms ease;
         }
+
         .conflict-pillar:hover {
-            transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
         }
+
         .conflict-pillar.salao {
-            border-left: 3px solid var(--blue-accent);
+            border-top: 3px solid var(--blue-accent);
         }
+
         .conflict-pillar.cozinha {
-            border-right: 3px solid var(--primary);
+            border-top: 3px solid var(--primary);
         }
+
         .pillar-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.4rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
-            color: var(--text-main);
         }
+
         .conflict-pillar.salao .pillar-title { color: var(--blue-accent); }
         .conflict-pillar.cozinha .pillar-title { color: var(--primary); }
-        
+
         .pillar-list {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
-            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 0.35rem;
         }
+
         .pillar-list li {
+            padding-left: 1rem;
             position: relative;
-            padding-left: 0.8rem;
+            font-size: 0.82rem;
         }
+
         .pillar-list li::before {
-            content: "•";
+            content: "→";
             position: absolute;
             left: 0;
-            color: var(--accent-gold);
+            color: var(--text-dim);
+            font-size: 0.7rem;
         }
+
         .conflict-bridge {
-            background: rgba(201, 152, 85, 0.05);
-            border: 1px dashed var(--accent-gold);
-            border-radius: 12px;
-            padding: 0.8rem;
+            background: var(--accent-gold-soft);
+            border: 1px dashed rgba(212, 162, 89, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem;
             text-align: center;
             font-size: 0.85rem;
             color: var(--accent-gold);
-            position: relative;
         }
 
-        /* Recruitment Funnel Pipeline */
+        .conflict-bridge strong {
+            color: var(--accent-gold);
+        }
+
+        /* ═══════════════════════════════════════════
+           RECRUITMENT FUNNEL (Slide 4)
+           ═══════════════════════════════════════════ */
         .funnel-pipeline {
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
-            width: 100%;
         }
+
         .funnel-step {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 16px;
-            padding: 1rem;
+            background: rgba(255,255,255,0.012);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
             gap: 1.2rem;
             position: relative;
             overflow: hidden;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 220ms var(--ease-out-expo),
+                        border-color 220ms ease;
         }
+
         .funnel-step:hover {
-            transform: translateX(4px);
-            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(6px);
+            border-color: var(--glass-border-hover);
         }
-        .funnel-step::after {
+
+        /* Colored left accent bar */
+        .funnel-step::before {
             content: "";
             position: absolute;
-            right: 0;
+            left: 0;
             top: 0;
             bottom: 0;
-            width: 4px;
+            width: 3px;
             background: var(--primary);
         }
-        .funnel-step:nth-child(2)::after {
-            background: var(--accent-gold);
-        }
-        .funnel-step:nth-child(3)::after {
-            background: var(--green-accent);
-        }
+
+        .funnel-step:nth-child(2)::before { background: var(--accent-gold); }
+        .funnel-step:nth-child(3)::before { background: var(--green-accent); }
+
         .funnel-circle {
-            min-width: 40px;
-            height: 40px;
+            min-width: 44px;
+            height: 44px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.03);
+            background: var(--primary-soft);
             border: 2px solid var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Geist Mono', monospace;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-main);
+            flex-shrink: 0;
         }
-        .funnel-step:nth-child(2) .funnel-circle { border-color: var(--accent-gold); }
-        .funnel-step:nth-child(3) .funnel-circle { border-color: var(--green-accent); }
-        
-        .funnel-info {
-            flex: 1;
+
+        .funnel-step:nth-child(2) .funnel-circle {
+            border-color: var(--accent-gold);
+            background: var(--accent-gold-soft);
         }
+
+        .funnel-step:nth-child(3) .funnel-circle {
+            border-color: var(--green-accent);
+            background: var(--green-soft);
+        }
+
+        .funnel-info { flex: 1; }
+
         .funnel-title {
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--text-main);
-            margin-bottom: 0.1rem;
+            margin-bottom: 0.15rem;
         }
+
         .funnel-desc {
             font-size: 0.8rem;
             color: var(--text-muted);
         }
 
-        /* Career Roadmap */
+        /* ═══════════════════════════════════════════
+           CAREER ROADMAP (Slide 5)
+           ═══════════════════════════════════════════ */
         .roadmap-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: relative;
-            padding: 1rem 0;
+            padding: 1.2rem 0;
             margin-top: 1rem;
-            width: 100%;
         }
+
         .roadmap-line {
             position: absolute;
-            height: 3px;
-            left: 8%;
-            right: 8%;
+            height: 2px;
+            left: 10%;
+            right: 10%;
             top: 50%;
             transform: translateY(-50%);
             background: linear-gradient(to right, var(--primary), var(--accent-gold), var(--green-accent));
             z-index: 1;
+            border-radius: 2px;
         }
+
         .roadmap-node {
             display: flex;
             flex-direction: column;
             align-items: center;
-            position: relative;
             z-index: 2;
             background: var(--inner-bg);
             border: 1px solid rgba(255,255,255,0.05);
-            padding: 0.6rem;
-            border-radius: 12px;
-            min-width: 100px;
-            transition: transform 0.2s ease;
+            padding: 0.7rem 0.5rem;
+            border-radius: var(--radius-sm);
+            min-width: 90px;
+            transition: transform 250ms var(--spring-bounce);
         }
+
         .roadmap-node:hover {
-            transform: scale(1.05);
+            transform: scale(1.08);
         }
+
         .node-circle {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: var(--inner-bg);
             border: 3px solid var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
             font-family: 'Geist Mono', monospace;
+            color: var(--text-main);
         }
+
         .roadmap-node:nth-child(3) .node-circle { border-color: var(--accent-gold); }
         .roadmap-node:nth-child(4) .node-circle { border-color: var(--green-accent); }
+
         .node-label {
             margin-top: 0.4rem;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-main);
             text-align: center;
-        }
-        .node-sublabel {
-            font-size: 0.68rem;
-            color: var(--text-muted);
+            line-height: 1.3;
         }
 
-        /* QVT Dashboard Panel */
+        .node-sublabel {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════════
+           QVT DASHBOARD (Slide 6)
+           ═══════════════════════════════════════════ */
         .qvt-dashboard {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-            width: 100%;
+            gap: 1rem;
             margin-top: 0.8rem;
         }
+
         .qvt-metric-card {
-            background: rgba(255, 255, 255, 0.01);
+            background: rgba(255, 255, 255, 0.012);
             border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 20px;
+            border-radius: var(--radius-md);
             padding: 1.2rem;
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
-            height: 100%;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            gap: 0.6rem;
+            transition: transform 300ms var(--ease-out-expo),
+                        border-color 300ms ease;
         }
+
         .qvt-metric-card:hover {
-            transform: scale(1.01) translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+            border-color: var(--glass-border-hover);
         }
+
         .metric-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+
         .metric-title {
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            color: var(--accent-gold);
+            color: var(--text-main);
         }
+
         .metric-badge {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-family: 'Geist Mono', monospace;
-            background: rgba(224, 49, 49, 0.08);
-            color: var(--primary);
-            padding: 1px 6px;
-            border-radius: 12px;
-            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
         }
-        .qvt-metric-card:nth-child(2) .metric-badge {
-            background: rgba(59, 130, 246, 0.08);
+
+        .badge-red {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .badge-blue {
+            background: var(--blue-soft);
             color: var(--blue-accent);
         }
-        .qvt-metric-card:nth-child(3) .metric-badge {
-            background: rgba(201, 152, 85, 0.08);
+        .badge-gold {
+            background: var(--accent-gold-soft);
             color: var(--accent-gold);
         }
-        .qvt-metric-card:nth-child(4) .metric-badge {
-            background: rgba(16, 185, 129, 0.08);
+        .badge-green {
+            background: var(--green-soft);
             color: var(--green-accent);
         }
-        
-        /* Mini Calendar Visual */
+
+        /* Mini Calendar */
         .mini-calendar {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            margin-top: 0.3rem;
+            gap: 3px;
         }
+
         .calendar-day {
-            aspect-ratio: 1.2;
+            aspect-ratio: 1.3;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.65rem;
+            font-size: 0.62rem;
             background: rgba(255,255,255,0.02);
             border-radius: 4px;
-            color: var(--text-muted);
+            color: var(--text-dim);
             font-family: 'Geist Mono', monospace;
         }
+
         .calendar-day.work {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.035);
             color: var(--text-muted);
         }
+
         .calendar-day.off {
-            background: rgba(16, 185, 129, 0.15);
+            background: var(--green-soft);
             color: var(--green-accent);
-            font-weight: bold;
+            font-weight: 700;
         }
-        /* Progress Ring Visual */
+
+        /* Progress Ring */
         .progress-ring-box {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            margin-top: 0.2rem;
-        }
-        .progress-ring-svg {
-            width: 48px;
-            height: 48px;
-        }
-        .progress-ring-circle {
-            transform: rotate(-90deg);
-            transform-origin: 24px 24px;
-        }
-        /* Feedback bubbles */
-        .feedback-bubble-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            margin-top: 0.2rem;
-        }
-        .feedback-bubble {
-            background: rgba(255,255,255,0.02);
-            padding: 0.4rem 0.6rem;
-            border-radius: 8px;
-            border-left: 2px solid var(--green-accent);
-            font-size: 0.75rem;
-            font-style: italic;
-            color: var(--text-main);
-            line-height: 1.3;
+            gap: 0.8rem;
         }
 
-        /* Navigation Controls */
+        .progress-ring-svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .progress-ring-circle {
+            transform: rotate(-90deg);
+            transform-origin: 22px 22px;
+        }
+
+        .progress-ring-label {
+            font-size: 0.78rem;
+            font-family: 'Geist Mono', monospace;
+            font-weight: 600;
+            color: var(--blue-accent);
+        }
+
+        /* Feedback Bubble */
+        .feedback-bubble {
+            background: rgba(34, 197, 94, 0.04);
+            padding: 0.5rem 0.7rem;
+            border-radius: 8px;
+            border-left: 2px solid var(--green-accent);
+            font-size: 0.78rem;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* Decompression indicator */
+        .decompression-indicator {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .decompression-indicator .icon {
+            font-size: 1.2rem;
+        }
+
+        .decompression-indicator .label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION CONTROLS
+           ═══════════════════════════════════════════ */
         .controls {
             position: fixed;
-            bottom: 40px;
+            bottom: 36px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
             display: flex;
-            gap: 25px;
+            gap: 20px;
             align-items: center;
-            background: rgba(16, 16, 20, 0.4);
+            background: rgba(10, 10, 16, 0.6);
             border: 1px solid var(--glass-border);
-            padding: 10px 20px;
+            padding: 8px 18px;
             border-radius: 50px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
 
         .btn {
             background: transparent;
             border: none;
-            color: var(--text-muted);
-            width: 44px;
-            height: 44px;
+            color: var(--text-dim);
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            font-size: 1.1rem;
-            transition-property: transform, background-color, box-shadow, color;
-            transition-duration: 300ms;
-            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            transition: color 200ms ease,
+                        transform 200ms var(--spring-bounce),
+                        background 200ms ease;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .btn:hover:not(:disabled) {
             color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
             transform: scale(1.1);
         }
 
         .btn:active:not(:disabled) {
-            transform: scale(0.95);
+            transform: scale(0.92);
         }
 
         .btn:disabled {
-            opacity: 0.2;
+            opacity: 0.15;
             cursor: not-allowed;
+        }
+
+        /* Slide counter */
+        .slide-counter {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+            min-width: 42px;
+            text-align: center;
+        }
+
+        .slide-counter .current {
+            color: var(--text-main);
+            font-weight: 600;
         }
 
         .indicators {
             display: flex;
-            gap: 12px;
+            gap: 8px;
         }
 
         .dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
             cursor: pointer;
-            transition-property: transform, background-color, box-shadow, color;
-            transition-duration: 300ms;
-            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-            margin: 6px;
+            transition: all 300ms var(--ease-out-expo);
             position: relative;
         }
 
         .dot::after {
             content: "";
             position: absolute;
-            top: -10px; right: -10px; bottom: -10px; left: -10px;
+            inset: -8px;
         }
 
         .dot.active {
             background: var(--primary);
-            transform: scale(1.3);
-            box-shadow: 0 0 8px var(--primary);
+            width: 22px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(224, 49, 49, 0.35);
         }
 
-        /* Top Progress */
+        /* ═══════════════════════════════════════════
+           PROGRESS BAR
+           ═══════════════════════════════════════════ */
         .progress-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.05);
+            height: 2px;
+            background: rgba(255, 255, 255, 0.03);
             z-index: 100;
         }
 
         .progress-bar {
             height: 100%;
-            background: var(--primary);
+            background: linear-gradient(90deg, var(--primary), var(--accent-gold));
             width: 0%;
-            transition: width 0.4s ease;
+            transition: width 400ms var(--ease-out-expo);
+            border-radius: 0 2px 2px 0;
         }
 
-        /* Responsive Layout Collapse */
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
         @media (max-width: 1024px) {
             .split-layout {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-            .image-card {
-                height: 240px;
-            }
-            .double-bezel-inner {
-                padding: 2rem;
-            }
-            h2 {
-                font-size: 2.8rem;
-            }
-            .cover-container h1 {
-                font-size: 3.5rem;
-            }
-            .roadmap-container {
-                overflow-x: auto;
-            }
+            .image-card { height: 220px; }
+            .double-bezel-inner { padding: 2rem; }
+            h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+            h1 { font-size: clamp(2.4rem, 4.5vw, 3.5rem); }
         }
 
         @media (max-width: 768px) {
-            .two-col-grid, .four-card-grid, .qvt-dashboard, .conflict-pillars {
+            .two-col-grid,
+            .qvt-dashboard,
+            .conflict-pillars {
                 grid-template-columns: 1fr;
                 flex-direction: column;
             }
-            .double-bezel-inner {
-                padding: 1.5rem;
-            }
-            h2 {
-                font-size: 2.2rem;
-            }
-            .slide-subtitle {
-                margin-bottom: 1rem;
-            }
+            .double-bezel-inner { padding: 1.4rem; }
+            .controls { bottom: 20px; padding: 6px 14px; gap: 12px; }
         }
 
-        /* Prevent flash of unstyled animations by hiding elements if GSAP is ready */
-        .js-enabled .gsap-reveal {
-            opacity: 0;
-        }
+        /* Prevent FOUC */
+        .js-ready .gsap-reveal { opacity: 0; }
     </style>
-    <!-- Add js-enabled class to prevent flashing -->
-    <script>document.documentElement.classList.add('js-enabled');</script>
+    <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 <body>
 
@@ -795,42 +1057,47 @@
     </div>
 
     <div class="slider" id="slider">
-        
-        <!-- Slide 1: Capa Acadêmica (SENAC, Alunos e Matéria) -->
-        <div class="slide active" style="background-image: url('assets/chef_plating_michelin.png');">
+
+        <!-- ════════════════════════════════════════
+             SLIDE 1: CAPA
+             ════════════════════════════════════════ -->
+        <div class="slide active" id="slide-cover">
+            <div class="slide-bg" style="background-image: url('assets/chef_plating_michelin.png');"></div>
             <div class="overlay"></div>
-            <div class="container" style="max-width: 900px;">
+            <canvas id="particles-canvas"></canvas>
+            <div class="container" style="max-width: 880px;">
                 <div class="double-bezel">
-                    <div class="double-bezel-inner cover-container" style="padding: 4rem 3rem;">
-                        <!-- SENAC Logo Pill -->
-                        <div class="gsap-reveal" style="background: white; padding: 12px 24px; border-radius: 50px; display: inline-block; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
-                            <img src="assets/senac_logo.png" alt="Logo SENAC" style="height: 40px; display: block;">
+                    <div class="double-bezel-inner cover-container" style="padding: 3.5rem 2.8rem;">
+                        <div class="logo-pill gsap-reveal">
+                            <img src="assets/senac_logo.png" alt="Logo SENAC">
                         </div>
                         <span class="mono gsap-reveal" style="color: var(--accent-gold);">Seminário de Gastronomia</span>
-                        <h1 class="gsap-reveal" style="margin-top: 1rem; margin-bottom: 1.5rem;">Uma delícia de<br><span>gestão de pessoas!</span></h1>
-                        <p class="gsap-reveal" style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;">Estratégias e Liderança na Cozinha Profissional</p>
-                        
-                        <!-- Academic Meta Box -->
-                        <div class="two-col-grid" style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.5rem; text-align: left; max-width: 600px; margin: 0 auto;">
+                        <h1 class="gsap-reveal">Uma delícia de<br><span>gestão de pessoas!</span></h1>
+                        <p class="cover-tagline gsap-reveal">Estratégias e Liderança na Cozinha Profissional</p>
+
+                        <div class="two-col-grid academic-meta">
                             <div class="gsap-reveal">
-                                <span class="mono" style="font-size: 0.75rem; color: var(--accent-gold);">Alunos</span>
-                                <p style="font-size: 1.1rem; font-weight: 500; margin-top: 0.25rem; color: var(--text-main);">Lucas Tenório<br>Silvio Negreiros<br>Isadora Cavalcanti</p>
+                                <span class="mono" style="font-size: 0.7rem; color: var(--accent-gold);">Alunos</span>
+                                <p>Lucas Tenório<br>Silvio Negreiros<br>Isadora Cavalcanti</p>
                             </div>
                             <div class="gsap-reveal">
-                                <span class="mono" style="font-size: 0.75rem; color: var(--accent-gold);">Disciplina</span>
-                                <p style="font-size: 1.1rem; font-weight: 500; margin-top: 0.25rem; color: var(--text-main);">Gestão de Pessoas</p>
+                                <span class="mono" style="font-size: 0.7rem; color: var(--accent-gold);">Disciplina</span>
+                                <p>Gestão de Pessoas</p>
                             </div>
                         </div>
-                        
-                        <div class="cover-line gsap-reveal" style="margin: 1.5rem auto 1rem;"></div>
-                        <span class="mono gsap-reveal" style="font-size: 0.75rem; color: var(--text-muted);">05 / 06 / 2026</span>
+
+                        <div class="cover-divider gsap-reveal"></div>
+                        <span class="mono gsap-reveal" style="font-size: 0.72rem; color: var(--text-dim);">05 / 06 / 2026</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 2: CNV & Inteligência Emocional -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 2: CNV & INTELIGÊNCIA EMOCIONAL
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -840,11 +1107,10 @@
                                 <span class="mono gsap-reveal">Módulo 01</span>
                                 <h2 class="gsap-reveal">CNV & Inteligência <span>Emocional</span></h2>
                                 <p class="slide-subtitle gsap-reveal">A pressão e a empatia na linha de fogo</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O ambiente de cozinha é sinônimo de alta temperatura, estresse e prazos curtos. Sem inteligência emocional, o colapso da equipe é iminente.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1rem;">O ambiente de cozinha é sinônimo de alta temperatura, estresse e prazos curtos. Sem inteligência emocional, o colapso da equipe é iminente.</p>
                                 <p class="gsap-reveal">A <strong>Comunicação Não-Violenta (CNV)</strong> fornece a estrutura linguística para gerenciar a pressão sem destruir relações de trabalho, focando em fatos objetivos em vez de julgamentos pessoais.</p>
                             </div>
-                            <div class="split-visual" style="flex-direction: column; gap: 1.2rem;">
-                                <!-- Visual CNV Timeline Pipeline -->
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
                                 <div class="cnv-pipeline">
                                     <div class="cnv-step gsap-reveal">
                                         <div class="cnv-title">01. Observação (Fato)</div>
@@ -863,15 +1129,12 @@
                                         <div class="cnv-desc">Fazer uma solicitação clara, concreta e acionável.</div>
                                     </div>
                                 </div>
-                                
-                                <!-- Integrated phrase output card -->
-                                <div class="bento-card gsap-reveal" style="width: 100%;">
-                                    <div class="bento-card-inner" style="padding: 1.2rem;">
-                                        <h4 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.3rem;">Brigada de Serviço</h4>
-                                        <p style="font-style: italic; font-size: 0.85rem; color: var(--text-main); border-left: 2px solid var(--primary); padding-left: 0.8rem;">
-                                            "Notei que o molho passou do ponto. Fico preocupado com o atraso das mesas. Precisamos manter a qualidade. Você pode refazer agora?"
-                                        </p>
-                                    </div>
+
+                                <div class="phrase-card gsap-reveal">
+                                    <div class="phrase-card-label">Exemplo de Brigada</div>
+                                    <blockquote>
+                                        "Notei que o molho passou do ponto. Fico preocupado com o atraso das mesas. Precisamos manter a qualidade. Você pode refazer agora?"
+                                    </blockquote>
                                 </div>
                             </div>
                         </div>
@@ -880,8 +1143,11 @@
             </div>
         </div>
 
-        <!-- Slide 3: Conflitologia -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 3: CONFLITOLOGIA
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -891,15 +1157,14 @@
                                 <span class="mono gsap-reveal">Módulo 02</span>
                                 <h2 class="gsap-reveal">A Conflitologia na <span>Cozinha</span></h2>
                                 <p class="slide-subtitle gsap-reveal">Gerenciando a "Panela de Pressão"</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O atrito clássico ocorre na fronteira do serviço: <strong>Salão (Garçons) vs. Cozinha (Cozinheiros)</strong>.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1rem;">O atrito clássico ocorre na fronteira do serviço: <strong>Salão (Garçons) vs. Cozinha (Cozinheiros)</strong>.</p>
                                 <p class="gsap-reveal"><strong>Mediação Ativa:</strong> O papel do líder é despersonalizar o conflito, focando estritamente na melhoria de processos, organização e desescalada da crise.</p>
                                 <div class="vermilion-highlight gsap-reveal">
                                     <strong>Resolução Prática:</strong> Diante de atritos na boqueta por atraso, o líder realiza um briefing de alinhamento com o Chef de Praça e o Maître fora do horário de serviço para alinhar um protocolo claro de comunicação.
                                 </div>
                             </div>
-                            <div class="split-visual">
+                            <div>
                                 <div class="conflict-zone">
-                                    <!-- Visual interaction showing Front of House vs Back of House scale -->
                                     <div class="conflict-pillars">
                                         <div class="conflict-pillar salao gsap-reveal">
                                             <div class="pillar-title">Salão</div>
@@ -918,16 +1183,14 @@
                                             </ul>
                                         </div>
                                     </div>
-                                    
-                                    <!-- Connecting Bridge -->
+
                                     <div class="conflict-bridge gsap-reveal">
                                         <strong>Ponto Crítico: A Boqueta</strong><br>
-                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Área de descompressão e mediação ativa do Líder.</span>
+                                        <span style="font-size: 0.72rem; color: var(--text-dim);">Área de descompressão e mediação ativa do Líder.</span>
                                     </div>
-                                    
-                                    <!-- Inner image card with visual preview -->
-                                    <div class="bento-card gsap-reveal" style="padding: 0; width: 100%;">
-                                        <div class="image-card" style="background-image: url('assets/kitchen_team_harmony.png'); height: 160px; border-radius: 18px;"></div>
+
+                                    <div class="bento-card gsap-reveal" style="padding: 0;">
+                                        <div class="image-card" style="background-image: url('assets/kitchen_team_harmony.png'); height: 150px;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -937,8 +1200,11 @@
             </div>
         </div>
 
-        <!-- Slide 4: Recrutamento e Seleção -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 4: RECRUTAMENTO
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -948,13 +1214,11 @@
                                 <span class="mono gsap-reveal">Módulo 03</span>
                                 <h2 class="gsap-reveal">Recrutamento <span>Estrela Michelin</span></h2>
                                 <p class="slide-subtitle gsap-reveal">Foco em competências comportamentais</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">Habilidade técnica pode ser ensinada na praça de serviço. Mas a resiliência psicológica e a paixão pelo servir são muito difíceis de treinar.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1rem;">Habilidade técnica pode ser ensinada na praça de serviço. Mas a resiliência psicológica e a paixão pelo servir são muito difíceis de treinar.</p>
                                 <p class="gsap-reveal">Propomos um modelo de seleção estruturado em funil que prioriza a atitude sob pressão e o fit com a cultura da brigada.</p>
                             </div>
-                            <div class="split-visual">
-                                <!-- Recruitment funnel pipeline flowchart -->
+                            <div>
                                 <div class="funnel-pipeline">
-                                    
                                     <div class="funnel-step gsap-reveal">
                                         <div class="funnel-circle">01</div>
                                         <div class="funnel-info">
@@ -962,7 +1226,6 @@
                                             <div class="funnel-desc">Mapeamento de inteligência emocional e resolução de crises anteriores.</div>
                                         </div>
                                     </div>
-
                                     <div class="funnel-step gsap-reveal">
                                         <div class="funnel-circle">02</div>
                                         <div class="funnel-info">
@@ -970,7 +1233,6 @@
                                             <div class="funnel-desc">Avaliação em serviço real: postura, higiene, organização e comunicação.</div>
                                         </div>
                                     </div>
-
                                     <div class="funnel-step gsap-reveal">
                                         <div class="funnel-circle">03</div>
                                         <div class="funnel-info">
@@ -978,7 +1240,6 @@
                                             <div class="funnel-desc">Aferição de paixão pelo servir e respeito à hierarquia da brigada.</div>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -987,8 +1248,11 @@
             </div>
         </div>
 
-        <!-- Slide 5: Guia Exame -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 5: GUIA EXAME
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -996,60 +1260,58 @@
                         <span class="mono gsap-reveal">Módulo 04</span>
                         <h2 class="gsap-reveal" style="margin-bottom: 0.5rem;">Práticas do <span>Guia EXAME</span> adaptadas</h2>
                         <p class="slide-subtitle gsap-reveal">Como trazer benefícios corporativos para o dia a dia do restaurante</p>
-                        
-                        <!-- Visual career roadmaps and charts -->
+
                         <div class="two-col-grid">
-                            
                             <div class="bento-card gsap-reveal">
                                 <div class="bento-card-inner">
-                                    <span class="mono" style="color: var(--accent-gold);">Inspirado em O Boticário</span>
-                                    <h4 style="margin-top: 0.5rem; font-size: 1.4rem;">Apoio Psicológico</h4>
-                                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Profissionais de gastronomia sofrem com burnout constante. Adotaremos apoio clínico direcionado especificamente para a nossa brigada.</p>
-                                    
-                                    <!-- Mini dashboard mockup UI for health indicator -->
-                                    <div style="background: rgba(255,255,255,0.03); border-radius: 12px; padding: 10px; border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+                                    <span class="mono" style="color: var(--accent-gold); font-size: 0.68rem;">Inspirado em O Boticário</span>
+                                    <h4 style="margin-top: 0.4rem; font-size: 1.4rem;">Apoio Psicológico</h4>
+                                    <p style="font-size: 0.88rem; margin-bottom: 0.8rem;">Profissionais de gastronomia sofrem com burnout constante. Adotaremos apoio clínico direcionado para a brigada.</p>
+
+                                    <div style="background: rgba(255,255,255,0.025); border-radius: 10px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: space-between;">
                                         <div style="display: flex; align-items: center; gap: 8px;">
-                                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green-accent); display: inline-block;"></span>
-                                            <span style="font-size: 0.75rem; font-family: 'Geist Mono', monospace;">Monitor de Bem-Estar</span>
+                                            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--green-accent); display: inline-block; box-shadow: 0 0 6px var(--green-accent);"></span>
+                                            <span style="font-size: 0.72rem; font-family: 'Geist Mono', monospace; color: var(--text-muted);">Monitor de Bem-Estar</span>
                                         </div>
-                                        <span style="font-size: 0.75rem; font-weight: bold; color: var(--green-accent);">100% Assistido</span>
+                                        <span class="counter-value" data-target="100" style="font-size: 0.72rem; font-weight: 700; color: var(--green-accent); font-family: 'Geist Mono', monospace;">0% Assistido</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="bento-card gsap-reveal">
                                 <div class="bento-card-inner">
-                                    <span class="mono" style="color: var(--accent-gold);">Inspirado em Mercado Livre</span>
-                                    <h4 style="margin-top: 0.5rem; font-size: 1.4rem;">Trilhas de Carreira</h4>
-                                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Auxílio financeiro para especializações técnicas atrelado a um plano claro de promoção interna e meritocracia.</p>
-                                    
-                                    <!-- Visual roadmap chevron layout -->
+                                    <span class="mono" style="color: var(--accent-gold); font-size: 0.68rem;">Inspirado em Mercado Livre</span>
+                                    <h4 style="margin-top: 0.4rem; font-size: 1.4rem;">Trilhas de Carreira</h4>
+                                    <p style="font-size: 0.88rem; margin-bottom: 0.4rem;">Auxílio financeiro para especializações técnicas atrelado a um plano claro de promoção interna e meritocracia.</p>
+
                                     <div class="roadmap-container">
                                         <div class="roadmap-line"></div>
-                                        <div class="roadmap-node">
+                                        <div class="roadmap-node gsap-reveal">
                                             <div class="node-circle">01</div>
                                             <div class="node-label">Auxiliar<br><span class="node-sublabel">Base</span></div>
                                         </div>
-                                        <div class="roadmap-node">
+                                        <div class="roadmap-node gsap-reveal">
                                             <div class="node-circle">02</div>
                                             <div class="node-label">Cozinheiro<br><span class="node-sublabel">Técnico</span></div>
                                         </div>
-                                        <div class="roadmap-node">
+                                        <div class="roadmap-node gsap-reveal">
                                             <div class="node-circle">03</div>
                                             <div class="node-label">Subchef<br><span class="node-sublabel">Promoção</span></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 6: QVT (Qualidade de Vida no Trabalho) -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542617637-293025064c1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 6: QVT
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1542617637-293025064c1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -1057,18 +1319,15 @@
                         <span class="mono gsap-reveal">Módulo 05</span>
                         <h2 class="gsap-reveal" style="margin-bottom: 0.5rem;">A Receita de <span>QVT</span> na Liderança</h2>
                         <p class="slide-subtitle gsap-reveal">Práticas reais que eu, como líder, irei implantar perante a equipe</p>
-                        
-                        <!-- Rich Visual Dashboard Panel of QVT -->
+
                         <div class="qvt-dashboard">
-                            
                             <!-- 1. Escalas Inteligentes -->
                             <div class="qvt-metric-card gsap-reveal">
                                 <div class="metric-header">
                                     <span class="metric-title">1. Escalas Inteligentes</span>
-                                    <span class="metric-badge">Quinzenal</span>
+                                    <span class="metric-badge badge-red">Quinzenal</span>
                                 </div>
-                                <p style="font-size: 0.82rem; line-height: 1.4;">Escala previsível com garantia de ao menos um domingo livre ao mês para convívio familiar.</p>
-                                <!-- Visual Mini Calendar Grid -->
+                                <p style="font-size: 0.8rem; line-height: 1.45;">Escala previsível com garantia de ao menos um domingo livre ao mês para convívio familiar.</p>
                                 <div class="mini-calendar">
                                     <div class="calendar-day work">S</div>
                                     <div class="calendar-day work">T</div>
@@ -1080,34 +1339,32 @@
                                 </div>
                             </div>
 
-                            <!-- 2. Refeição de Equipe Digna -->
+                            <!-- 2. Refeição Digna -->
                             <div class="qvt-metric-card gsap-reveal">
                                 <div class="metric-header">
                                     <span class="metric-title">2. Refeição Digna</span>
-                                    <span class="metric-badge">Nutrição</span>
+                                    <span class="metric-badge badge-blue">Nutrição</span>
                                 </div>
-                                <p style="font-size: 0.82rem; line-height: 1.4;">Alimentação preparada com rigor e saboreada em local limpo com tempo adequado.</p>
-                                <!-- Visual Gauge / Progress Indicator -->
+                                <p style="font-size: 0.8rem; line-height: 1.45;">Alimentação preparada com rigor e saboreada em local limpo com tempo adequado.</p>
                                 <div class="progress-ring-box">
-                                    <svg class="progress-ring-svg">
-                                        <circle cx="24" cy="24" r="20" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="4"></circle>
-                                        <circle class="progress-ring-circle" cx="24" cy="24" r="20" fill="transparent" stroke="var(--blue-accent)" stroke-width="4" stroke-dasharray="125" stroke-dashoffset="25"></circle>
+                                    <svg class="progress-ring-svg" viewBox="0 0 44 44">
+                                        <circle cx="22" cy="22" r="18" fill="transparent" stroke="rgba(255,255,255,0.04)" stroke-width="3.5"></circle>
+                                        <circle class="progress-ring-circle progress-ring-animated" cx="22" cy="22" r="18" fill="transparent" stroke="var(--blue-accent)" stroke-width="3.5" stroke-dasharray="113" stroke-dashoffset="113" stroke-linecap="round"></circle>
                                     </svg>
-                                    <div style="font-size: 0.8rem; font-family: 'Geist Mono', monospace; font-weight: bold; color: var(--blue-accent);">Padrão de Higiene: 85%</div>
+                                    <span class="progress-ring-label">Padrão: <span class="counter-value" data-target="85">0</span>%</span>
                                 </div>
                             </div>
 
                             <!-- 3. Ponto de Descompressão -->
                             <div class="qvt-metric-card gsap-reveal">
                                 <div class="metric-header">
-                                    <span class="metric-title">3. Ponto de Descompressão</span>
-                                    <span class="metric-badge">Descanso</span>
+                                    <span class="metric-title">3. Descompressão</span>
+                                    <span class="metric-badge badge-gold">Descanso</span>
                                 </div>
-                                <p style="font-size: 0.82rem; line-height: 1.4;">Espaço físico fora da área de calor com poltrona confortável e água/café à vontade para pausas.</p>
-                                <!-- Interactive Blueprint Indicator -->
-                                <div style="display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
-                                    <span style="font-size: 1rem;">☕</span>
-                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Estação café & hidratação livre</span>
+                                <p style="font-size: 0.8rem; line-height: 1.45;">Espaço físico fora da área de calor com poltrona confortável e água/café à vontade.</p>
+                                <div class="decompression-indicator">
+                                    <span class="icon">☕</span>
+                                    <span class="label">Estação café & hidratação livre</span>
                                 </div>
                             </div>
 
@@ -1115,23 +1372,22 @@
                             <div class="qvt-metric-card gsap-reveal">
                                 <div class="metric-header">
                                     <span class="metric-title">4. Cultura do Elogio</span>
-                                    <span class="metric-badge">Feedback</span>
+                                    <span class="metric-badge badge-green">Feedback</span>
                                 </div>
-                                <p style="font-size: 0.82rem; line-height: 1.4;">Debriefings rápidos ao fim do serviço para expor feedbacks positivos dos clientes e metas.</p>
-                                <!-- Visual bubble text preview -->
-                                <div class="feedback-bubble-stack">
-                                    <div class="feedback-bubble">"Parabéns brigada, mesa 5 elogiou o ponto do mignon!"</div>
-                                </div>
+                                <p style="font-size: 0.8rem; line-height: 1.45;">Debriefings rápidos ao fim do serviço para expor feedbacks positivos e metas.</p>
+                                <div class="feedback-bubble">"Parabéns brigada, mesa 5 elogiou o ponto do mignon!"</div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 7: Cine Gastrô -->
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <!-- ════════════════════════════════════════
+             SLIDE 7: CINE GASTRÔ
+             ════════════════════════════════════════ -->
+        <div class="slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
             <div class="overlay"></div>
             <div class="container">
                 <div class="double-bezel">
@@ -1141,14 +1397,14 @@
                                 <span class="mono gsap-reveal">Cine Gastrô</span>
                                 <h2 class="gsap-reveal">Qualquer um <span>pode cozinhar</span></h2>
                                 <p class="slide-subtitle gsap-reveal">Lições do clássico "Ratatouille"</p>
-                                <p class="gsap-reveal" style="font-style: italic; font-size: 1.2rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--accent-gold);">
+                                <p class="gsap-reveal" style="font-style: italic; font-size: 1.15rem; line-height: 1.55; margin-bottom: 1.5rem; color: var(--accent-gold);">
                                     "A verdade é que nem todos podem se tornar grandes artistas, mas um grande artista pode vir de qualquer lugar."
                                 </p>
-                                <p class="gsap-reveal">Como líderes na Gastronomia, nossa principal missão é identificar o talento oculto no copeiro, no auxiliar ou no estagiário. Proporcionar o espaço seguro, as ferramentas corretas e a dignidade profissional para que cada colaborador possa prosperar e entregar a melhor experiência.</p>
+                                <p class="gsap-reveal">Como líderes na Gastronomia, nossa principal missão é identificar o talento oculto no copeiro, no auxiliar ou no estagiário. Proporcionar o espaço seguro, as ferramentas corretas e a dignidade profissional para que cada colaborador possa prosperar.</p>
                             </div>
-                            <div class="split-visual">
-                                <div class="bento-card gsap-reveal" style="padding: 0; width: 100%;">
-                                    <div class="image-card" style="background-image: url('assets/ratatouille_gourmet.png'); height: 350px;"></div>
+                            <div>
+                                <div class="bento-card gsap-reveal" style="padding: 0;">
+                                    <div class="image-card" style="background-image: url('assets/ratatouille_gourmet.png'); height: 340px;"></div>
                                 </div>
                             </div>
                         </div>
@@ -1159,68 +1415,184 @@
 
     </div>
 
-    <!-- Controls -->
+    <!-- Navigation Controls -->
     <div class="controls">
-        <button class="btn" id="prevBtn" title="Anterior">←</button>
-        <div class="indicators" id="indicators">
-            <!-- Dots generated dynamically -->
+        <button class="btn" id="prevBtn" title="Anterior" aria-label="Slide anterior">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="indicators" id="indicators"></div>
+        <div class="slide-counter">
+            <span class="current" id="counterCurrent">01</span><span style="color: var(--text-dim);">/</span><span id="counterTotal">07</span>
         </div>
-        <button class="btn" id="nextBtn" title="Próximo">→</button>
+        <button class="btn" id="nextBtn" title="Próximo" aria-label="Próximo slide">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
     </div>
 
     <script>
+    (() => {
+        // ═══════════════════════════════════════
+        // DOM REFS
+        // ═══════════════════════════════════════
         const slides = document.querySelectorAll('.slide');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
         const indicatorsContainer = document.getElementById('indicators');
         const progressBar = document.getElementById('progressBar');
-        
+        const counterCurrent = document.getElementById('counterCurrent');
+        const counterTotal = document.getElementById('counterTotal');
+
         let currentSlide = 0;
         const totalSlides = slides.length;
         let isAnimating = false;
 
-        // Init dots
-        slides.forEach((_, index) => {
+        counterTotal.textContent = String(totalSlides).padStart(2, '0');
+
+        // ═══════════════════════════════════════
+        // PARTICLE SYSTEM (Cover only)
+        // ═══════════════════════════════════════
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId;
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const count = Math.floor((canvas.width * canvas.height) / 18000);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.2 + 0.3,
+                    dx: (Math.random() - 0.5) * 0.3,
+                    dy: (Math.random() - 0.5) * 0.2,
+                    alpha: Math.random() * 0.25 + 0.05
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 162, 89, ${p.alpha})`;
+                ctx.fill();
+            }
+            animFrameId = requestAnimationFrame(drawParticles);
+        }
+
+        initParticles();
+        drawParticles();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // ═══════════════════════════════════════
+        // INDICATOR DOTS
+        // ═══════════════════════════════════════
+        slides.forEach((_, i) => {
             const dot = document.createElement('div');
             dot.classList.add('dot');
-            if(index === 0) dot.classList.add('active');
-            dot.addEventListener('click', () => goToSlide(index));
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
             indicatorsContainer.appendChild(dot);
         });
         const dots = document.querySelectorAll('.dot');
 
-        // Initial setup for GSAP
-        gsap.set(slides, { autoAlpha: 0, scale: 1.03 });
-        gsap.set(slides[0], { autoAlpha: 1, scale: 1, zIndex: 10 });
-        
-        // Define stagger elements per slide
-        function getStaggerElements(slide) {
-            return slide.querySelectorAll('.gsap-reveal');
-        }
+        // ═══════════════════════════════════════
+        // GSAP INITIAL STATE
+        // ═══════════════════════════════════════
+        gsap.set(slides, { autoAlpha: 0 });
+        gsap.set(slides[0], { autoAlpha: 1, zIndex: 10 });
 
-        // Animate first slide in
-        const firstElements = getStaggerElements(slides[0]);
-        gsap.set(firstElements, { y: 25, opacity: 0 });
-        gsap.to(firstElements, {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.08,
+        // Ken Burns: subtle slow zoom on active background
+        const slideBgs = document.querySelectorAll('.slide-bg');
+        function startKenBurns(index) {
+            gsap.killTweensOf(slideBgs[index]);
+            gsap.fromTo(slideBgs[index],
+                { scale: 1.0 },
+                { scale: 1.08, duration: 12, ease: "none", repeat: -1, yoyo: true }
+            );
+        }
+        startKenBurns(0);
+
+        // Animate first slide elements
+        const firstEls = slides[0].querySelectorAll('.gsap-reveal');
+        gsap.set(firstEls, { y: 30, opacity: 0 });
+        gsap.to(firstEls, {
+            y: 0, opacity: 1,
+            duration: 0.9,
+            stagger: 0.07,
             ease: "power3.out",
-            delay: 0.2
+            delay: 0.3
         });
 
-        function updateUIControls() {
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlide);
-            });
+        // ═══════════════════════════════════════
+        // UI UPDATE
+        // ═══════════════════════════════════════
+        function updateUI() {
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
             prevBtn.disabled = currentSlide === 0;
             nextBtn.disabled = currentSlide === totalSlides - 1;
-            const progress = ((currentSlide + 1) / totalSlides) * 100;
-            progressBar.style.width = `${progress}%`;
-        }
-        updateUIControls();
+            counterCurrent.textContent = String(currentSlide + 1).padStart(2, '0');
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
 
+            // Toggle particle rendering
+            if (currentSlide === 0) {
+                if (!animFrameId) drawParticles();
+            } else {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+        }
+        updateUI();
+
+        // ═══════════════════════════════════════
+        // ANIMATED COUNTERS
+        // ═══════════════════════════════════════
+        function animateCounters(slide) {
+            const counters = slide.querySelectorAll('.counter-value');
+            counters.forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                const suffix = el.textContent.replace(/[0-9]/g, '').trim();
+                gsap.fromTo(el, { innerText: 0 }, {
+                    innerText: target,
+                    duration: 1.8,
+                    ease: "power2.out",
+                    snap: { innerText: 1 },
+                    delay: 0.4,
+                    onUpdate: function() {
+                        el.textContent = Math.round(gsap.getProperty(el, "innerText")) + suffix;
+                    }
+                });
+            });
+        }
+
+        // Animate SVG ring
+        function animateProgressRing(slide) {
+            const ring = slide.querySelector('.progress-ring-animated');
+            if (ring) {
+                // 85% of 113 circumference = 113 - (113 * 0.85) ≈ 17
+                gsap.fromTo(ring,
+                    { strokeDashoffset: 113 },
+                    { strokeDashoffset: 17, duration: 1.6, ease: "power3.out", delay: 0.5 }
+                );
+            }
+        }
+
+        // ═══════════════════════════════════════
+        // SLIDE TRANSITION
+        // ═══════════════════════════════════════
         function goToSlide(index) {
             if (isAnimating || index === currentSlide || index < 0 || index >= totalSlides) return;
             isAnimating = true;
@@ -1228,58 +1600,85 @@
             const outgoing = slides[currentSlide];
             const incoming = slides[index];
             const direction = index > currentSlide ? 1 : -1;
-            
-            currentSlide = index;
-            updateUIControls();
 
-            // Timeline for precise cross-fading and staggered entry
+            currentSlide = index;
+            updateUI();
+
             const tl = gsap.timeline({
-                onComplete: () => {
-                    isAnimating = false;
-                }
+                onComplete: () => { isAnimating = false; }
             });
 
-            const incomingElements = getStaggerElements(incoming);
-            
-            // Setup incoming slide
+            const inEls = incoming.querySelectorAll('.gsap-reveal');
+
+            // Z-index management
             gsap.set(incoming, { zIndex: 10 });
             gsap.set(outgoing, { zIndex: 1 });
-            gsap.set(incomingElements, { y: 25 * direction, opacity: 0 });
+            gsap.set(inEls, { y: 28 * direction, opacity: 0 });
 
-            // Animate outgoing slide out
+            // Stop Ken Burns on outgoing, start on incoming
+            gsap.killTweensOf(slideBgs[Array.from(slides).indexOf(outgoing)]);
+            startKenBurns(index);
+
+            // Outgoing: fade + slight scale
             tl.to(outgoing, {
                 autoAlpha: 0,
-                scale: 1.02,
-                duration: 0.5,
-                ease: "power2.inOut"
+                scale: 0.97,
+                duration: 0.45,
+                ease: "power2.in"
             }, 0);
 
-            // Animate incoming slide background in
-            tl.fromTo(incoming, 
-                { autoAlpha: 0, scale: 0.98 },
-                { autoAlpha: 1, scale: 1, duration: 0.6, ease: "power3.out" },
-            0.1);
+            // Incoming: fade in
+            tl.fromTo(incoming,
+                { autoAlpha: 0, scale: 1.02 },
+                { autoAlpha: 1, scale: 1, duration: 0.55, ease: "power3.out" },
+            0.08);
 
-            // Stagger incoming elements
-            tl.to(incomingElements, {
+            // Stagger elements with elastic feel
+            tl.to(inEls, {
                 y: 0,
                 opacity: 1,
-                duration: 0.6,
-                stagger: 0.06,
-                ease: "power3.out"
-            }, 0.2);
+                duration: 0.65,
+                stagger: 0.05,
+                ease: "back.out(1.4)"
+            }, 0.15);
+
+            // Trigger data animations on specific slides
+            animateCounters(incoming);
+            animateProgressRing(incoming);
         }
 
+        // ═══════════════════════════════════════
+        // EVENT LISTENERS
+        // ═══════════════════════════════════════
         prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
         nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'Space') {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
                 goToSlide(currentSlide + 1);
             } else if (e.key === 'ArrowLeft') {
                 goToSlide(currentSlide - 1);
             }
         });
+
+        // Touch / swipe support
+        let touchStartX = 0;
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+                if (dx < 0) goToSlide(currentSlide + 1);
+                else goToSlide(currentSlide - 1);
+            }
+        }, { passive: true });
+    })();
     </script>
 </body>
 </html>
