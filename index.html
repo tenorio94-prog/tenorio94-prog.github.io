@@ -12,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root {
-            --primary: #e03131; /* Vermilion Red (Passion & Fire) */
+            --primary: #e03131; /* Vermilion Red */
             --primary-dark: #b91c1c;
             --accent-gold: #c99855; /* Gold accents */
             --bg-color: #08080a; /* Onyx Black */
@@ -21,6 +21,8 @@
             --glass-bg: rgba(16, 16, 20, 0.75);
             --glass-border: rgba(255, 255, 255, 0.08);
             --inner-bg: #0f0f12;
+            --blue-accent: #3b82f6;
+            --green-accent: #10b981;
         }
 
         * {
@@ -168,7 +170,7 @@
         /* Layout Archetype: Split Screen */
         .split-layout {
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 4rem;
             align-items: center;
         }
@@ -251,19 +253,6 @@
             outline-offset: -1px;
         }
 
-        .inline-photo {
-            display: inline-block;
-            vertical-align: middle;
-            width: 70px;
-            height: 40px;
-            border-radius: 20px;
-            background-size: cover;
-            background-position: center;
-            margin: 0 10px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
         /* Highlight Boxes */
         .vermilion-highlight {
             border-left: 3px solid var(--primary);
@@ -273,62 +262,386 @@
             margin-top: 1.5rem;
         }
 
-        /* Step cards (Recrutamento) */
-        .step-list {
+        /* CNV Pipeline */
+        .cnv-pipeline {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.8rem;
+            position: relative;
+            padding-left: 1.8rem;
+            width: 100%;
+        }
+        .cnv-pipeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent-gold));
+        }
+        .cnv-step {
+            position: relative;
+            padding: 0.6rem 1rem;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .cnv-step:hover {
+            transform: translateX(4px);
+            border-color: var(--accent-gold);
+        }
+        .cnv-step::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--inner-bg);
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 6px var(--primary);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .cnv-step:hover::before {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+        .cnv-title {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .cnv-desc {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            font-weight: 500;
         }
 
-        .step-tile {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        /* Conflict Zone Visuals */
+        .conflict-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
+            position: relative;
+        }
+        .conflict-pillars {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 1.5rem;
+            width: 100%;
+        }
+        .conflict-pillar {
+            flex: 1;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.04);
             border-radius: 16px;
             padding: 1.2rem;
-            display: flex;
-            gap: 1.2rem;
-            align-items: center;
-            transition-property: transform, border-color, box-shadow;
-            transition-duration: 250ms;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
-
-        .step-tile:hover {
-            border-color: var(--primary);
-            transform: scale(1.02) translateX(4px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        .conflict-pillar:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.15);
         }
-
-        .step-num {
-            font-family: 'Geist Mono', monospace;
-            color: var(--primary);
+        .conflict-pillar.salao {
+            border-left: 3px solid var(--blue-accent);
+        }
+        .conflict-pillar.cozinha {
+            border-right: 3px solid var(--primary);
+        }
+        .pillar-title {
+            font-family: 'Cormorant Garamond', serif;
             font-size: 1.5rem;
             font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
         }
-
-        /* Cover Slide */
-        .cover-container {
+        .conflict-pillar.salao .pillar-title { color: var(--blue-accent); }
+        .conflict-pillar.cozinha .pillar-title { color: var(--primary); }
+        
+        .pillar-list {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .pillar-list li {
+            position: relative;
+            padding-left: 0.8rem;
+        }
+        .pillar-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+        .conflict-bridge {
+            background: rgba(201, 152, 85, 0.05);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 12px;
+            padding: 0.8rem;
             text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            position: relative;
         }
 
-        .cover-container h1 {
-            font-size: 4.8rem;
-            line-height: 1;
-            margin-bottom: 1.5rem;
+        /* Recruitment Funnel Pipeline */
+        .funnel-pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            width: 100%;
+        }
+        .funnel-step {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 1rem;
+            gap: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .funnel-step:hover {
+            transform: translateX(4px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .funnel-step::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+        }
+        .funnel-step:nth-child(2)::after {
+            background: var(--accent-gold);
+        }
+        .funnel-step:nth-child(3)::after {
+            background: var(--green-accent);
+        }
+        .funnel-circle {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Geist Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .funnel-step:nth-child(2) .funnel-circle { border-color: var(--accent-gold); }
+        .funnel-step:nth-child(3) .funnel-circle { border-color: var(--green-accent); }
+        
+        .funnel-info {
+            flex: 1;
+        }
+        .funnel-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.1rem;
+        }
+        .funnel-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Career Roadmap */
+        .roadmap-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding: 1rem 0;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        .roadmap-line {
+            position: absolute;
+            height: 3px;
+            left: 8%;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(to right, var(--primary), var(--accent-gold), var(--green-accent));
+            z-index: 1;
+        }
+        .roadmap-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            background: var(--inner-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 0.6rem;
+            border-radius: 12px;
+            min-width: 100px;
+            transition: transform 0.2s ease;
+        }
+        .roadmap-node:hover {
+            transform: scale(1.05);
+        }
+        .node-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--inner-bg);
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'Geist Mono', monospace;
+        }
+        .roadmap-node:nth-child(3) .node-circle { border-color: var(--accent-gold); }
+        .roadmap-node:nth-child(4) .node-circle { border-color: var(--green-accent); }
+        .node-label {
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: center;
+        }
+        .node-sublabel {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        /* QVT Dashboard Panel */
+        .qvt-dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            width: 100%;
+            margin-top: 0.8rem;
+        }
+        .qvt-metric-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .qvt-metric-card:hover {
+            transform: scale(1.01) translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .metric-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+        .metric-badge {
+            font-size: 0.7rem;
+            font-family: 'Geist Mono', monospace;
+            background: rgba(224, 49, 49, 0.08);
+            color: var(--primary);
+            padding: 1px 6px;
+            border-radius: 12px;
             font-weight: 600;
         }
-
-        .cover-container h1 span {
-            color: var(--accent-gold);
-            font-style: italic;
+        .qvt-metric-card:nth-child(2) .metric-badge {
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--blue-accent);
         }
-
-        .cover-line {
-            width: 80px;
-            height: 2px;
-            background: var(--primary);
-            margin: 2rem auto;
+        .qvt-metric-card:nth-child(3) .metric-badge {
+            background: rgba(201, 152, 85, 0.08);
+            color: var(--accent-gold);
+        }
+        .qvt-metric-card:nth-child(4) .metric-badge {
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--green-accent);
+        }
+        
+        /* Mini Calendar Visual */
+        .mini-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-top: 0.3rem;
+        }
+        .calendar-day {
+            aspect-ratio: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-family: 'Geist Mono', monospace;
+        }
+        .calendar-day.work {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+        }
+        .calendar-day.off {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green-accent);
+            font-weight: bold;
+        }
+        /* Progress Ring Visual */
+        .progress-ring-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.2rem;
+        }
+        .progress-ring-svg {
+            width: 48px;
+            height: 48px;
+        }
+        .progress-ring-circle {
+            transform: rotate(-90deg);
+            transform-origin: 24px 24px;
+        }
+        /* Feedback bubbles */
+        .feedback-bubble-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 0.2rem;
+        }
+        .feedback-bubble {
+            background: rgba(255,255,255,0.02);
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+            border-left: 2px solid var(--green-accent);
+            font-size: 0.75rem;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.3;
         }
 
         /* Navigation Controls */
@@ -446,11 +759,15 @@
             .cover-container h1 {
                 font-size: 3.5rem;
             }
+            .roadmap-container {
+                overflow-x: auto;
+            }
         }
 
         @media (max-width: 768px) {
-            .two-col-grid, .four-card-grid {
+            .two-col-grid, .four-card-grid, .qvt-dashboard, .conflict-pillars {
                 grid-template-columns: 1fr;
+                flex-direction: column;
             }
             .double-bezel-inner {
                 padding: 1.5rem;
@@ -523,19 +840,37 @@
                                 <span class="mono gsap-reveal">Módulo 01</span>
                                 <h2 class="gsap-reveal">CNV & Inteligência <span>Emocional</span></h2>
                                 <p class="slide-subtitle gsap-reveal">A pressão e a empatia na linha de fogo</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O ambiente de cozinha é sinônimo de alta temperatura, prazos curtos e estresse acumulado. Sem inteligência emocional, o colapso da equipe é iminente.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O ambiente de cozinha é sinônimo de alta temperatura, estresse e prazos curtos. Sem inteligência emocional, o colapso da equipe é iminente.</p>
                                 <p class="gsap-reveal">A <strong>Comunicação Não-Violenta (CNV)</strong> fornece a estrutura linguística para gerenciar a pressão sem destruir relações de trabalho, focando em fatos objetivos em vez de julgamentos pessoais.</p>
                             </div>
-                            <div class="split-visual">
+                            <div class="split-visual" style="flex-direction: column; gap: 1.2rem;">
+                                <!-- Visual CNV Timeline Pipeline -->
+                                <div class="cnv-pipeline">
+                                    <div class="cnv-step gsap-reveal">
+                                        <div class="cnv-title">01. Observação (Fato)</div>
+                                        <div class="cnv-desc">Descrever o fato objetivamente, sem julgamento.</div>
+                                    </div>
+                                    <div class="cnv-step gsap-reveal">
+                                        <div class="cnv-title">02. Sentimento</div>
+                                        <div class="cnv-desc">Identificar a emoção que a situação gera na equipe.</div>
+                                    </div>
+                                    <div class="cnv-step gsap-reveal">
+                                        <div class="cnv-title">03. Necessidade</div>
+                                        <div class="cnv-desc">Definir qual valor ou meta técnica precisa ser atendida.</div>
+                                    </div>
+                                    <div class="cnv-step gsap-reveal">
+                                        <div class="cnv-title">04. Pedido</div>
+                                        <div class="cnv-desc">Fazer uma solicitação clara, concreta e acionável.</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Integrated phrase output card -->
                                 <div class="bento-card gsap-reveal" style="width: 100%;">
-                                    <div class="bento-card-inner">
-                                        <h4 style="font-size: 1.4rem; color: var(--primary);">O Modelo Prático</h4>
-                                        <p style="margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.5;">Separar a ação do indivíduo é o ingrediente chave da CNV no dia a dia da brigada.</p>
-                                        <div class="vermilion-highlight" style="margin-top: 0;">
-                                            <p style="font-style: italic; font-size: 0.95rem; color: var(--text-main);">
-                                                "Notei que o molho passou do ponto (Fato). Fico preocupado com o atraso das mesas (Sentimento). Precisamos manter a qualidade (Necessidade). Você pode refazer agora? (Pedido)"
-                                            </p>
-                                        </div>
+                                    <div class="bento-card-inner" style="padding: 1.2rem;">
+                                        <h4 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.3rem;">Brigada de Serviço</h4>
+                                        <p style="font-style: italic; font-size: 0.85rem; color: var(--text-main); border-left: 2px solid var(--primary); padding-left: 0.8rem;">
+                                            "Notei que o molho passou do ponto. Fico preocupado com o atraso das mesas. Precisamos manter a qualidade. Você pode refazer agora?"
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -556,15 +891,44 @@
                                 <span class="mono gsap-reveal">Módulo 02</span>
                                 <h2 class="gsap-reveal">A Conflitologia na <span>Cozinha</span></h2>
                                 <p class="slide-subtitle gsap-reveal">Gerenciando a "Panela de Pressão"</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O atrito clássico ocorre na fronteira: <strong>Salão (Garçons) vs. Cozinha (Cozinheiros)</strong>. O garçom quer velocidade para agradar o cliente; o cozinheiro exige precisão técnica.</p>
-                                <p class="gsap-reveal"><strong>Mediação Ativa:</strong> O papel do líder é afastar o conflito da esfera pessoal, focando estritamente na melhoria dos processos e na despersonalização da crise.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">O atrito clássico ocorre na fronteira do serviço: <strong>Salão (Garçons) vs. Cozinha (Cozinheiros)</strong>.</p>
+                                <p class="gsap-reveal"><strong>Mediação Ativa:</strong> O papel do líder é despersonalizar o conflito, focando estritamente na melhoria de processos, organização e desescalada da crise.</p>
                                 <div class="vermilion-highlight gsap-reveal">
                                     <strong>Resolução Prática:</strong> Diante de atritos na boqueta por atraso, o líder realiza um briefing de alinhamento com o Chef de Praça e o Maître fora do horário de serviço para alinhar um protocolo claro de comunicação.
                                 </div>
                             </div>
                             <div class="split-visual">
-                                <div class="bento-card gsap-reveal" style="padding: 0; width: 100%;">
-                                    <div class="image-card" style="background-image: url('assets/kitchen_team_harmony.png'); height: 350px;"></div>
+                                <div class="conflict-zone">
+                                    <!-- Visual interaction showing Front of House vs Back of House scale -->
+                                    <div class="conflict-pillars">
+                                        <div class="conflict-pillar salao gsap-reveal">
+                                            <div class="pillar-title">Salão</div>
+                                            <ul class="pillar-list">
+                                                <li>Velocidade</li>
+                                                <li>Foco no cliente</li>
+                                                <li>Urgência</li>
+                                            </ul>
+                                        </div>
+                                        <div class="conflict-pillar cozinha gsap-reveal">
+                                            <div class="pillar-title">Cozinha</div>
+                                            <ul class="pillar-list">
+                                                <li>Precisão técnica</li>
+                                                <li>Higiene/Padrão</li>
+                                                <li>Estabilidade</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Connecting Bridge -->
+                                    <div class="conflict-bridge gsap-reveal">
+                                        <strong>Ponto Crítico: A Boqueta</strong><br>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Área de descompressão e mediação ativa do Líder.</span>
+                                    </div>
+                                    
+                                    <!-- Inner image card with visual preview -->
+                                    <div class="bento-card gsap-reveal" style="padding: 0; width: 100%;">
+                                        <div class="image-card" style="background-image: url('assets/kitchen_team_harmony.png'); height: 160px; border-radius: 18px;"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -584,33 +948,34 @@
                                 <span class="mono gsap-reveal">Módulo 03</span>
                                 <h2 class="gsap-reveal">Recrutamento <span>Estrela Michelin</span></h2>
                                 <p class="slide-subtitle gsap-reveal">Foco em competências comportamentais</p>
-                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">Habilidade técnica pode ser ensinada na praça de serviço. Mas a resiliência psicológica, higiene mental e paixão pelo servir são difíceis de treinar.</p>
-                                <p class="gsap-reveal">Propomos um modelo de seleção que prioriza a atitude sob estresse e o alinhamento de valores com a cultura da organização.</p>
+                                <p class="gsap-reveal" style="margin-bottom: 1.2rem;">Habilidade técnica pode ser ensinada na praça de serviço. Mas a resiliência psicológica e a paixão pelo servir são muito difíceis de treinar.</p>
+                                <p class="gsap-reveal">Propomos um modelo de seleção estruturado em funil que prioriza a atitude sob pressão e o fit com a cultura da brigada.</p>
                             </div>
                             <div class="split-visual">
-                                <div class="step-list" style="width: 100%;">
+                                <!-- Recruitment funnel pipeline flowchart -->
+                                <div class="funnel-pipeline">
                                     
-                                    <div class="step-tile gsap-reveal">
-                                        <div class="step-num">01</div>
-                                        <div>
-                                            <strong>Entrevista Comportamental</strong>
-                                            <p style="font-size: 0.85rem;">Mapeamento de inteligência emocional e resolução de crises passadas.</p>
+                                    <div class="funnel-step gsap-reveal">
+                                        <div class="funnel-circle">01</div>
+                                        <div class="funnel-info">
+                                            <div class="funnel-title">Entrevista Comportamental</div>
+                                            <div class="funnel-desc">Mapeamento de inteligência emocional e resolução de crises anteriores.</div>
                                         </div>
                                     </div>
 
-                                    <div class="step-tile gsap-reveal">
-                                        <div class="step-num">02</div>
-                                        <div>
-                                            <strong>O Trial Prático (A Prova de Fogo)</strong>
-                                            <p style="font-size: 0.85rem;">Avaliação em serviço real: postura, higiene, organização e comunicação.</p>
+                                    <div class="funnel-step gsap-reveal">
+                                        <div class="funnel-circle">02</div>
+                                        <div class="funnel-info">
+                                            <div class="funnel-title">O Trial Prático (Prova de Fogo)</div>
+                                            <div class="funnel-desc">Avaliação em serviço real: postura, higiene, organização e comunicação.</div>
                                         </div>
                                     </div>
 
-                                    <div class="step-tile gsap-reveal">
-                                        <div class="step-num">03</div>
-                                        <div>
-                                            <strong>Fit Cultural & Hospitalidade</strong>
-                                            <p style="font-size: 0.85rem;">Aferição de paixão pelo servir e respeito à hierarquia da brigada.</p>
+                                    <div class="funnel-step gsap-reveal">
+                                        <div class="funnel-circle">03</div>
+                                        <div class="funnel-info">
+                                            <div class="funnel-title">Fit Cultural & Hospitalidade</div>
+                                            <div class="funnel-desc">Aferição de paixão pelo servir e respeito à hierarquia da brigada.</div>
                                         </div>
                                     </div>
 
@@ -631,21 +996,49 @@
                         <span class="mono gsap-reveal">Módulo 04</span>
                         <h2 class="gsap-reveal" style="margin-bottom: 0.5rem;">Práticas do <span>Guia EXAME</span> adaptadas</h2>
                         <p class="slide-subtitle gsap-reveal">Como trazer benefícios corporativos para o dia a dia do restaurante</p>
+                        
+                        <!-- Visual career roadmaps and charts -->
                         <div class="two-col-grid">
                             
                             <div class="bento-card gsap-reveal">
                                 <div class="bento-card-inner">
                                     <span class="mono" style="color: var(--accent-gold);">Inspirado em O Boticário</span>
-                                    <h4 style="margin-top: 0.5rem; font-size: 1.5rem;">Apoio Psicológico</h4>
-                                    <p>Profissionais de gastronomia sofrem com burnout constante. Adotaremos o modelo de parceria corporativa com suporte de psicologia clínica focado especificamente na nossa brigada.</p>
+                                    <h4 style="margin-top: 0.5rem; font-size: 1.4rem;">Apoio Psicológico</h4>
+                                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Profissionais de gastronomia sofrem com burnout constante. Adotaremos apoio clínico direcionado especificamente para a nossa brigada.</p>
+                                    
+                                    <!-- Mini dashboard mockup UI for health indicator -->
+                                    <div style="background: rgba(255,255,255,0.03); border-radius: 12px; padding: 10px; border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green-accent); display: inline-block;"></span>
+                                            <span style="font-size: 0.75rem; font-family: 'Geist Mono', monospace;">Monitor de Bem-Estar</span>
+                                        </div>
+                                        <span style="font-size: 0.75rem; font-weight: bold; color: var(--green-accent);">100% Assistido</span>
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="bento-card gsap-reveal">
                                 <div class="bento-card-inner">
                                     <span class="mono" style="color: var(--accent-gold);">Inspirado em Mercado Livre</span>
-                                    <h4 style="margin-top: 0.5rem; font-size: 1.5rem;">Trilhas de Carreira</h4>
-                                    <p>Implementação de auxílio financeiro para cursos e especializações técnicas (como sommelier, culinária avançada e gestão de salão) atrelado a um plano claro de promoção interna.</p>
+                                    <h4 style="margin-top: 0.5rem; font-size: 1.4rem;">Trilhas de Carreira</h4>
+                                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Auxílio financeiro para especializações técnicas atrelado a um plano claro de promoção interna e meritocracia.</p>
+                                    
+                                    <!-- Visual roadmap chevron layout -->
+                                    <div class="roadmap-container">
+                                        <div class="roadmap-line"></div>
+                                        <div class="roadmap-node">
+                                            <div class="node-circle">01</div>
+                                            <div class="node-label">Auxiliar<br><span class="node-sublabel">Base</span></div>
+                                        </div>
+                                        <div class="roadmap-node">
+                                            <div class="node-circle">02</div>
+                                            <div class="node-label">Cozinheiro<br><span class="node-sublabel">Técnico</span></div>
+                                        </div>
+                                        <div class="roadmap-node">
+                                            <div class="node-circle">03</div>
+                                            <div class="node-label">Subchef<br><span class="node-sublabel">Promoção</span></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -665,33 +1058,69 @@
                         <h2 class="gsap-reveal" style="margin-bottom: 0.5rem;">A Receita de <span>QVT</span> na Liderança</h2>
                         <p class="slide-subtitle gsap-reveal">Práticas reais que eu, como líder, irei implantar perante a equipe</p>
                         
-                        <div class="four-card-grid">
+                        <!-- Rich Visual Dashboard Panel of QVT -->
+                        <div class="qvt-dashboard">
                             
-                            <div class="bento-card gsap-reveal">
-                                <div class="bento-card-inner" style="padding: 1.5rem;">
-                                    <h4 style="font-size: 1.3rem;">1. Escalas Inteligentes</h4>
-                                    <p style="font-size: 0.9rem;">Fim das dobras consecutivas de turno. Escala quinzenal previsível e garantia de ao menos um domingo livre ao mês para convívio familiar.</p>
+                            <!-- 1. Escalas Inteligentes -->
+                            <div class="qvt-metric-card gsap-reveal">
+                                <div class="metric-header">
+                                    <span class="metric-title">1. Escalas Inteligentes</span>
+                                    <span class="metric-badge">Quinzenal</span>
+                                </div>
+                                <p style="font-size: 0.82rem; line-height: 1.4;">Escala previsível com garantia de ao menos um domingo livre ao mês para convívio familiar.</p>
+                                <!-- Visual Mini Calendar Grid -->
+                                <div class="mini-calendar">
+                                    <div class="calendar-day work">S</div>
+                                    <div class="calendar-day work">T</div>
+                                    <div class="calendar-day work">Q</div>
+                                    <div class="calendar-day work">Q</div>
+                                    <div class="calendar-day work">S</div>
+                                    <div class="calendar-day work">S</div>
+                                    <div class="calendar-day off" title="Domingo de Descanso">D</div>
                                 </div>
                             </div>
 
-                            <div class="bento-card gsap-reveal">
-                                <div class="bento-card-inner" style="padding: 1.5rem;">
-                                    <h4 style="font-size: 1.3rem;">2. Comida de Equipe Digna</h4>
-                                    <p style="font-size: 0.9rem;">A alimentação oferecida aos colaboradores ("comida de funcionário") será preparada com rigor, nutritiva e saboreada em local limpo e com tempo adequado.</p>
+                            <!-- 2. Refeição de Equipe Digna -->
+                            <div class="qvt-metric-card gsap-reveal">
+                                <div class="metric-header">
+                                    <span class="metric-title">2. Refeição Digna</span>
+                                    <span class="metric-badge">Nutrição</span>
+                                </div>
+                                <p style="font-size: 0.82rem; line-height: 1.4;">Alimentação preparada com rigor e saboreada em local limpo com tempo adequado.</p>
+                                <!-- Visual Gauge / Progress Indicator -->
+                                <div class="progress-ring-box">
+                                    <svg class="progress-ring-svg">
+                                        <circle cx="24" cy="24" r="20" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="4"></circle>
+                                        <circle class="progress-ring-circle" cx="24" cy="24" r="20" fill="transparent" stroke="var(--blue-accent)" stroke-width="4" stroke-dasharray="125" stroke-dashoffset="25"></circle>
+                                    </svg>
+                                    <div style="font-size: 0.8rem; font-family: 'Geist Mono', monospace; font-weight: bold; color: var(--blue-accent);">Padrão de Higiene: 85%</div>
                                 </div>
                             </div>
 
-                            <div class="bento-card gsap-reveal">
-                                <div class="bento-card-inner" style="padding: 1.5rem;">
-                                    <h4 style="font-size: 1.3rem;">3. Descompressão Física</h4>
-                                    <p style="font-size: 0.9rem;">Criação de um ponto físico de descompressão fora da área quente de cozinha, com poltrona confortável e água/café à vontade para pausas rápidas.</p>
+                            <!-- 3. Ponto de Descompressão -->
+                            <div class="qvt-metric-card gsap-reveal">
+                                <div class="metric-header">
+                                    <span class="metric-title">3. Ponto de Descompressão</span>
+                                    <span class="metric-badge">Descanso</span>
+                                </div>
+                                <p style="font-size: 0.82rem; line-height: 1.4;">Espaço físico fora da área de calor com poltrona confortável e água/café à vontade para pausas.</p>
+                                <!-- Interactive Blueprint Indicator -->
+                                <div style="display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                    <span style="font-size: 1rem;">☕</span>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Estação café & hidratação livre</span>
                                 </div>
                             </div>
 
-                            <div class="bento-card gsap-reveal">
-                                <div class="bento-card-inner" style="padding: 1.5rem;">
-                                    <h4 style="font-size: 1.3rem;">4. Cultura do Elogio</h4>
-                                    <p style="font-size: 0.9rem;">Debriefings rápidos ao fim do serviço para expor feedbacks positivos dos clientes e metas batidas, atrelando reconhecimento público à brigada.</p>
+                            <!-- 4. Cultura do Elogio -->
+                            <div class="qvt-metric-card gsap-reveal">
+                                <div class="metric-header">
+                                    <span class="metric-title">4. Cultura do Elogio</span>
+                                    <span class="metric-badge">Feedback</span>
+                                </div>
+                                <p style="font-size: 0.82rem; line-height: 1.4;">Debriefings rápidos ao fim do serviço para expor feedbacks positivos dos clientes e metas.</p>
+                                <!-- Visual bubble text preview -->
+                                <div class="feedback-bubble-stack">
+                                    <div class="feedback-bubble">"Parabéns brigada, mesa 5 elogiou o ponto do mignon!"</div>
                                 </div>
                             </div>
 
